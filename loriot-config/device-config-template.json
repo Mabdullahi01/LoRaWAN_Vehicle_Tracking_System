@@ -1,0 +1,37 @@
+{
+  "device_name": "Vehicle Telematics Device",
+  "description": "ESP32 LoRa GPS + OBD-II Tracker",
+  "device_class": "A",
+  "activation_mode": "ABP",
+  "lorawan_version": "1.0.3",
+  "regional_parameters": "EU863-870",
+  
+  "abp_credentials": {
+    "dev_addr": "BCXXXXXXX",
+    "nwk_s_key": "NETWORK_SESSION_KEY_HERE",
+    "app_s_key": "APPLICATION_SESSION_KEY_HERE"
+  },
+  
+  "frame_counter_settings": {
+    "fcnt_checking": "relaxed",
+    "note": "Use 'strict' in production, 'relaxed' for testing"
+  },
+  
+  "receive_windows": {
+    "rx1_delay": 1,
+    "rx1_window": "RX1",
+    "rx2_window": "RX2"
+  },
+  
+  "adr": {
+    "enabled": false,
+    "note": "Disabled for testing, can enable in production"
+  },
+  
+  "payload_format": {
+    "type": "custom_javascript",
+    "decoder_file": "payload-decoder.js",
+    "format": "binary",
+    "size_bytes": 14
+  }
+}
