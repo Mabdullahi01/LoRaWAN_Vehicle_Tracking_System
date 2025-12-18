@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Telematics Dashboard</title>
+    
+    <!-- Leaflet CSS for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🚗 Vehicle Telematics Dashboard</h1>
+            <div class="status-bar">
+                <span class="status disconnected" id="connectionStatus">⚫ Disconnected</span>
+                <span class="update-time" id="lastUpdate">Last Update: Never</span>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="grid">
+            <!-- Map Card -->
+            <div class="card map-card">
+                <h2>📍 Live GPS Position</h2>
+                <div id="map"></div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="label">Latitude:</span>
+                        <span class="value" id="latitude">--</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Longitude:</span>
+                        <span class="value" id="longitude">--</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Satellites:</span>
+                        <span class="value" id="satellites">--</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">GPS Status:</span>
+                        <span class="value" id="gpsStatus">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vehicle Data Card -->
+            <div class="card">
+                <h2>🚗 Vehicle Parameters</h2>
+                <div class="gauge-container">
+                    <div class="gauge-item">
+                        <div class="gauge-label">Engine RPM</div>
+                        <div class="gauge-value" id="rpmValue">-- rpm</div>
+                        <div class="gauge-bar">
+                            <div class="gauge-fill" id="rpmBar"></div>
+                        </div>
+                    </div>
+                    <div class="gauge-item">
+                        <div class="gauge-label">Speed</div>
+                        <div class="gauge-value" id="speedValue">-- km/h</div>
+                        <div class="gauge-bar">
+                            <div class="gauge-fill" id="speedBar"></div>
+                        </div>
+                    </div>
+                    <div class="gauge-item">
+                        <div class="gauge-label">Coolant Temperature</div>
+                        <div class="gauge-value" id="tempValue">-- °C</div>
+                        <div class="gauge-bar">
+                            <div class="gauge-fill" id="tempBar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connection Info Card -->
+            <div class="card">
+                <h2>📡 Connection Info</h2>
+                <div class="info-item">
+                    <span class="label">Device Address:</span>
+                    <span class="value">BC964D19</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Frame Counter:</span>
+                    <span class="value" id="frameCounter">--</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Packets Received:</span>
+                    <span class="value" id="packetCount">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Vehicle Data:</span>
+                    <span class="value" id="vehicleStatus">--</span>
+                </div>
+            </div>
+
+            <!-- RPM Chart -->
+            <div class="card chart-card">
+                <h2>📈 Engine RPM History</h2>
+                <canvas id="rpmChart"></canvas>
+            </div>
+
+            <!-- Speed & Temp Chart -->
+            <div class="card chart-card">
+                <h2>📊 Speed & Temperature History</h2>
+                <canvas id="speedTempChart"></canvas>
+            </div>
+
+            <!-- Data Table -->
+            <div class="card table-card">
+                <h2>📋 Recent Data (Last 10 Packets)</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Latitude</th>
+                                <th>Longitude</th>
+                                <th>RPM</th>
+                                <th>Speed</th>
+                                <th>Temp</th>
+                                <th>Sats</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTable">
+                            <tr>
+                                <td colspan="7" class="no-data">Waiting for data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Test Controls (for development) -->
+            <div class="card">
+                <h2>🧪 Test Controls</h2>
+                <div class="test-controls">
+                    <button onclick="testWithSampleData()" class="btn">Send Test Data</button>
+                    <button onclick="clearHistory()" class="btn btn-secondary">Clear History</button>
+                </div>
+                <div class="info-item">
+                    <small>Use "Send Test Data" to simulate incoming packets while testing</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
