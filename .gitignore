@@ -36,8 +36,6 @@ env/
 *.swp
 *~
 
-
-
 # IDE
 .idea/
 *.iml
