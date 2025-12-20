@@ -39,9 +39,9 @@ function decodePayload(hexString) {
     bytes.push(parseInt(hexString.substring(i, i + 2), 16));
   }
 
-  console.log("🔍 Decoding payload:", hexString);
-  console.log("📦 Bytes:", bytes);
-  console.log("📏 Length:", bytes.length);
+  console.log("Decoding payload:", hexString);
+  console.log("Bytes:", bytes);
+  console.log("Length:", bytes.length);
 
   if (bytes.length < 14) {
     console.error("❌ Payload too short:", bytes.length, "bytes (need 14)");
@@ -158,7 +158,7 @@ function connectToLoriotWebSocket() {
     // Loriot WebSocket URL format
     const wsUrl = `wss://${tokenData.serverUrl}/app?token=${token}`;
     
-    console.log('🔌 Connecting to Loriot WebSocket...');
+    console.log('Connecting to Loriot WebSocket...');
     console.log('   URL:', wsUrl);
     
     let loriotWs = null;
@@ -174,12 +174,12 @@ function connectToLoriotWebSocket() {
         loriotWs.on('message', (data) => {
             try {
                 const message = JSON.parse(data.toString());
-                console.log('📨 Message from Loriot:', message);
+                console.log('Message from Loriot:', message);
                 
                 // Loriot WebSocket sends different message types
                 // Look for uplink messages (cmd: 'rx')
                 if (message.cmd === 'rx' && message.data) {
-                    console.log('📡 Uplink received!');
+                    console.log('Uplink received!');
                     
                     const decoded = decodePayload(message.data);
                     if (decoded) {
@@ -234,7 +234,7 @@ if (process.env.LORIOT_TOKEN) {
     console.log('✅ Loriot WebSocket integration enabled');
     connectToLoriotWebSocket();
 } else {
-    console.log('ℹ️  Loriot integration disabled (no token in .env)');
+    console.log('Loriot integration disabled (no token in .env)');
 }
 
 
@@ -304,7 +304,7 @@ function broadcastToClients(data) {
 // Start server
 const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`✅ Server running on port ${PORT}`);
-    console.log(`📊 Dashboard: http://localhost:${PORT}`);
+    console.log(`Dashboard: http://localhost:${PORT}`);
 });
 
 // WebSocket upgrade
@@ -316,7 +316,7 @@ server.on("upgrade", (request, socket, head) => {
 
 // Graceful shutdown
 process.on("SIGINT", () => {
-  console.log("\n\n👋 Shutting down gracefully...");
+  console.log("\n\n Shutting down gracefully...");
   server.close(() => {
     console.log("✅ Server closed");
     process.exit(0);
