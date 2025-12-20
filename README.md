@@ -1,1 +1,0 @@
-# LoRaWAN_Vehicle_Tracking_System
