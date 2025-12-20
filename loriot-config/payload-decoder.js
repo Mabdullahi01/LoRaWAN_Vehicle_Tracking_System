@@ -1,5 +1,5 @@
 /**
- * Vehicle Telematics Decoder
+ * Vehicle Diagnostic Decoder on Loriot payload
  */
 
 // Check payload length
