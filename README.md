@@ -58,10 +58,6 @@ Vehicle → ELM327 → Data Logger → Python Bridge → ESP32 + GPS data
 
 
 
-
-
-
-
 ## Results
 
 - GPS accuracy: ±2.5m CEP
