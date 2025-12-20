@@ -1,4 +1,3 @@
-#Javascript decoder code 
 /**
  * Vehicle Telematics Decoder
  */

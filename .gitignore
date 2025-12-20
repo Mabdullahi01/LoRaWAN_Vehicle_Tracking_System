@@ -1,0 +1,44 @@
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+
+# Environment variables (CRITICAL - protects Loriot keys!)
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+venv/
+env/
+
+# Arduino/PlatformIO
+.pio/
+.vscode/
+*.hex
+*.elf
+*.bin
+
+# Mac
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
+
+# CSV data files (if they contain real vehicle data)
+*.csv
+
+# IDE
+.idea/
+*.iml
