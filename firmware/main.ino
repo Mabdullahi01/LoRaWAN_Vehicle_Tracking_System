@@ -222,7 +222,7 @@ void onEvent(ev_t ev) {
 }
 
 void setup() {
-    Serial.begin(115200);  // For both debug output AND receiving vehicle data from Python
+    Serial.begin(115200);  
     delay(3000);
     
     
