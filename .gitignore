@@ -3,7 +3,7 @@ node_modules/
 npm-debug.log*
 yarn-debug.log*
 
-# Environment variables (CRITICAL - protects Loriot keys!)
+# Environment variables (CRITICAL, protecting Loriot keys)
 .env
 *.env
 
@@ -36,8 +36,7 @@ env/
 *.swp
 *~
 
-# CSV data files (if they contain real vehicle data)
-*.csv
+
 
 # IDE
 .idea/
